@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<title>GRYND — Product Design</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --black:#080A0F;--surface:#0E1117;--surface2:#151820;--border:#1E2535;
+  --lime:#C8F135;--white:#F0F2F8;--grey:#4A5270;--grey2:#2A3048;
+  --red:#FF3B5C;--blue:#3B82F6;--orange:#FF7B35;--purple:#A855F7;
+}
+body{background:var(--black);color:var(--white);font-family:'DM Sans',sans-serif;min-height:100vh;}
+.display{font-family:'Bebas Neue',sans-serif;letter-spacing:1px;}
+.doc-nav{display:flex;gap:0;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none;position:sticky;top:0;background:var(--black);z-index:100;}
+.doc-nav::-webkit-scrollbar{display:none;}
+.dnav-btn{background:transparent;border:none;color:var(--grey);padding:14px 20px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;letter-spacing:1px;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;transition:all 0.2s;}
+.dnav-btn.active{color:var(--lime);border-bottom-color:var(--lime);}
+.section{display:none;padding:32px 24px;max-width:900px;margin:0 auto;}
+.section.active{display:block;}
+.sec-label{font-size:10px;letter-spacing:4px;color:var(--lime);font-weight:700;margin-bottom:4px;}
+.sec-title{font-family:'Bebas Neue',sans-serif;font-size:40px;margin-bottom:4px;}
+.sec-sub{font-size:13px;color:var(--grey);line-height:1.6;margin-bottom:28px;}
+.divider{height:1px;background:var(--border);margin:28px 0;}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:10px;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+
+/* IDENTITY */
+.logo-hero{text-align:center;padding:56px 20px 40px;position:relative;overflow:hidden;}
+.logo-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,#C8F13515 0%,transparent 70%);}
+.logo-main{font-family:'Bebas Neue',sans-serif;font-size:100px;letter-spacing:10px;color:var(--lime);line-height:1;position:relative;}
+.logo-main em{color:var(--white);font-style:normal;}
+.logo-tagline{font-size:11px;letter-spacing:6px;color:var(--grey);margin-top:8px;}
+.logo-desc{font-size:16px;color:var(--grey);margin-top:16px;max-width:460px;margin-left:auto;margin-right:auto;line-height:1.6;}
+.logo-desc strong{color:var(--white);}
+.color-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:8px;}
+.swatch{border-radius:10px;overflow:hidden;}
+.sw-block{height:56px;}
+.sw-info{padding:8px;background:var(--surface);}
+.sw-name{font-size:11px;font-weight:600;}
+.sw-hex{font-size:10px;color:var(--grey);margin-top:1px;}
+.type-sample{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:10px;}
+.type-lbl{font-size:9px;letter-spacing:3px;color:var(--grey);margin-bottom:8px;}
+.principle-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;}
+.principle{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px;}
+.p-title{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--lime);margin-bottom:4px;}
+.p-desc{font-size:11px;color:var(--grey);line-height:1.5;}
+
+/* SCREENS */
+.screens-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;}
+.screen-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:all 0.2s;cursor:pointer;}
+.screen-card:hover{border-color:var(--lime);transform:translateY(-3px);}
+.screen-preview{height:300px;background:var(--black);position:relative;display:flex;align-items:center;justify-content:center;}
+.phone{width:140px;height:270px;background:var(--surface);border-radius:22px;border:1.5px solid var(--border);overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,0.7);}
+.screen-meta{padding:12px;border-top:1px solid var(--border);}
+.screen-name{font-size:13px;font-weight:600;}
+.screen-desc{font-size:10px;color:var(--grey);margin-top:2px;}
+
+/* PHONE INTERNALS */
+.p-ob{padding:14px;height:100%;display:flex;flex-direction:column;}
+.p-step{font-size:7px;letter-spacing:3px;color:var(--lime);margin-bottom:8px;}
+.p-title2{font-family:'Bebas Neue',sans-serif;font-size:20px;line-height:1.1;margin-bottom:6px;}
+.p-sub2{font-size:8px;color:var(--grey);line-height:1.4;margin-bottom:10px;}
+.p-opts{display:grid;gap:4px;flex:1;}
+.p-opt{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:6px 8px;font-size:8px;color:var(--white);}
+.p-opt.sel{border-color:var(--lime);background:#C8F13510;color:var(--lime);}
+.p-btn{background:var(--lime);color:var(--black);border:none;border-radius:8px;padding:8px;font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:1px;width:100%;}
+
+.p-dash{height:100%;display:flex;flex-direction:column;background:var(--black);}
+.pd-hdr{padding:10px 12px 6px;}
+.pd-greet{font-size:7px;color:var(--grey);}
+.pd-name{font-family:'Bebas Neue',sans-serif;font-size:18px;}
+.pd-streak{display:flex;align-items:center;gap:3px;margin-top:2px;}
+.pd-sn{font-family:'Bebas Neue',sans-serif;font-size:16px;color:var(--lime);}
+.pd-sl{font-size:7px;color:var(--grey);}
+.pd-rings{display:flex;gap:4px;padding:0 12px 8px;}
+.pd-ring{flex:1;background:var(--surface);border-radius:8px;padding:5px;text-align:center;}
+.pr-val{font-family:'Bebas Neue',sans-serif;font-size:14px;}
+.pr-lbl{font-size:6px;color:var(--grey);}
+.pd-session{padding:0 12px;}
+.ps-lbl{font-size:7px;letter-spacing:2px;color:var(--grey);margin-bottom:4px;}
+.ps-card{background:var(--surface);border-radius:8px;padding:8px;border-left:2px solid var(--lime);}
+.ps-type{font-size:7px;letter-spacing:2px;color:var(--lime);margin-bottom:2px;}
+.ps-name{font-size:9px;font-weight:600;}
+.ps-meta{font-size:7px;color:var(--grey);margin-top:1px;}
+.pd-btn{margin:8px 12px 0;background:var(--lime);color:var(--black);border:none;border-radius:7px;padding:7px;font-family:'Bebas Neue',sans-serif;font-size:11px;letter-spacing:1px;width:calc(100% - 24px);}
+
+.p-prog{height:100%;display:flex;flex-direction:column;background:var(--black);}
+.pp-hdr{padding:10px 12px 6px;}
+.pp-title{font-family:'Bebas Neue',sans-serif;font-size:18px;}
+.pp-phase{display:inline-block;background:var(--lime);color:var(--black);font-size:7px;font-weight:700;letter-spacing:2px;padding:2px 6px;border-radius:3px;margin-top:3px;}
+.pp-days{display:flex;gap:3px;padding:0 12px 8px;overflow:hidden;}
+.pp-day{min-width:28px;height:28px;border-radius:6px;background:var(--surface);font-size:7px;display:flex;align-items:center;justify-content:center;color:var(--grey);}
+.pp-day.act{background:var(--lime);color:var(--black);font-weight:700;}
+.pp-blocks{padding:0 12px;display:grid;gap:4px;}
+.pp-block{background:var(--surface);border-radius:6px;padding:6px 8px;display:flex;align-items:center;gap:6px;}
+.pb-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;}
+.pb-n{font-size:8px;font-weight:600;flex:1;}
+.pb-d{font-size:8px;color:var(--lime);}
+
+.p-nut{height:100%;background:var(--black);padding:10px 12px;}
+.pn-title{font-family:'Bebas Neue',sans-serif;font-size:18px;margin-bottom:8px;}
+.pn-ring{display:flex;justify-content:center;margin-bottom:8px;}
+.pn-macros{display:grid;grid-template-columns:1fr 1fr;gap:4px;}
+.pn-m{background:var(--surface);border-radius:7px;padding:6px;}
+.pn-ml{font-size:7px;letter-spacing:2px;color:var(--grey);}
+.pn-mv{font-family:'Bebas Neue',sans-serif;font-size:16px;}
+.pn-ms{font-size:7px;color:var(--grey);}
+.pn-bar{height:2px;background:var(--border);border-radius:1px;margin-top:3px;overflow:hidden;}
+.pn-fill{height:100%;border-radius:1px;}
+
+.p-wear{height:100%;background:var(--black);padding:10px 12px;display:flex;flex-direction:column;}
+.pw-title{font-family:'Bebas Neue',sans-serif;font-size:18px;margin-bottom:8px;}
+.pw-items{display:grid;gap:5px;}
+.pw-item{background:var(--surface);border-radius:6px;padding:6px 8px;display:flex;align-items:center;gap:6px;}
+.pw-icon{font-size:13px;}
+.pw-info{flex:1;}
+.pw-name{font-size:9px;font-weight:600;}
+.pw-stat{font-size:7px;color:var(--grey);}
+.pw-badge{font-size:7px;font-weight:700;padding:2px 5px;border-radius:3px;}
+.conn{background:#00C89620;color:#00C896;}
+.sync{background:#F59E0B20;color:#F59E0B;}
+.disc{background:var(--surface2);color:var(--grey);}
+
+.p-coach{height:100%;background:var(--black);display:flex;flex-direction:column;}
+.pc-hdr{padding:8px 12px;border-bottom:1px solid var(--border);}
+.pc-name{font-family:'Bebas Neue',sans-serif;font-size:16px;}
+.pc-stat{font-size:7px;color:var(--lime);}
+.pc-msgs{flex:1;padding:8px 12px;display:flex;flex-direction:column;gap:6px;overflow:hidden;}
+.pc-msg{max-width:85%;}
+.pc-ai{align-self:flex-start;}
+.pc-user{align-self:flex-end;}
+.pc-bub{padding:6px 8px;border-radius:8px;font-size:8px;line-height:1.5;}
+.pc-ai .pc-bub{background:var(--surface);color:var(--white);border-bottom-left-radius:2px;}
+.pc-user .pc-bub{background:var(--lime);color:var(--black);border-bottom-right-radius:2px;}
+.pc-inp{padding:6px 12px;border-top:1px solid var(--border);display:flex;gap:5px;}
+.pc-input{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:4px 6px;font-size:8px;color:var(--white);font-family:'DM Sans',sans-serif;}
+.pc-send{background:var(--lime);border:none;border-radius:6px;padding:4px 8px;font-family:'Bebas Neue',sans-serif;font-size:10px;color:var(--black);}
+
+/* USER FLOW */
+.flow-section{background:var(--surface);border-radius:12px;padding:16px;margin-bottom:16px;}
+.flow-title{font-size:10px;letter-spacing:3px;font-weight:700;margin-bottom:14px;}
+.flow{display:flex;align-items:flex-start;overflow-x:auto;padding-bottom:8px;scrollbar-width:none;gap:0;}
+.flow::-webkit-scrollbar{display:none;}
+.flow-step{text-align:center;flex-shrink:0;}
+.flow-box{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:8px 12px;min-width:90px;font-size:10px;font-weight:600;}
+.flow-box.hi{border-color:var(--lime);color:var(--lime);background:#C8F13508;}
+.flow-sub{font-size:8px;color:var(--grey);margin-top:4px;max-width:90px;line-height:1.3;}
+.flow-arr{display:flex;align-items:center;padding:0 3px;color:var(--grey);font-size:16px;flex-shrink:0;padding-bottom:16px;}
+.intake-steps{display:grid;gap:8px;margin-top:8px;}
+.intake-step{background:var(--surface2);border-radius:8px;padding:10px 12px;display:flex;gap:12px;align-items:flex-start;}
+.is-num{font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--lime);flex-shrink:0;min-width:24px;}
+.is-title{font-size:12px;font-weight:600;margin-bottom:2px;}
+.is-desc{font-size:10px;color:var(--grey);line-height:1.5;}
+
+/* ARCHITECTURE */
+.arch-layer{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:8px;}
+.arch-label{font-size:10px;letter-spacing:3px;color:var(--lime);font-weight:700;margin-bottom:10px;}
+.arch-items{display:flex;gap:6px;flex-wrap:wrap;}
+.arch-item{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:5px 10px;font-size:11px;}
+.arch-item.hi{border-color:var(--lime);color:var(--lime);}
+.arch-arrow{text-align:center;color:var(--grey);font-size:16px;margin:-2px 0;}
+.schema-table{display:grid;gap:6px;margin-top:8px;}
+.schema-row{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px 12px;display:flex;gap:10px;align-items:flex-start;}
+.sr-table{font-family:'Bebas Neue',sans-serif;font-size:14px;color:var(--lime);flex-shrink:0;min-width:110px;}
+.sr-fields{font-size:10px;color:var(--grey);line-height:1.6;}
+
+/* ROADMAP */
+.rm-item{background:var(--surface);border-radius:12px;padding:18px;border-left:3px solid;margin-bottom:10px;}
+.rm-phase{font-size:9px;letter-spacing:3px;font-weight:700;margin-bottom:3px;}
+.rm-title{font-family:'Bebas Neue',sans-serif;font-size:28px;margin-bottom:4px;}
+.rm-desc{font-size:12px;color:var(--grey);line-height:1.6;margin-bottom:10px;}
+.rm-feats{display:flex;gap:6px;flex-wrap:wrap;}
+.rm-feat{background:var(--surface2);border-radius:4px;padding:3px 8px;font-size:9px;}
+.rm-time{font-size:10px;color:var(--grey);margin-top:10px;font-weight:600;}
+.handoff-grid{display:grid;gap:6px;margin-top:8px;}
+.handoff-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.handoff-me{background:#C8F13508;border:1px solid #C8F13530;border-radius:8px;padding:8px 10px;font-size:10px;}
+.handoff-you{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:10px;color:var(--grey);}
+.cta-box{background:linear-gradient(135deg,#C8F13510,#C8F13504);border:1px solid #C8F13530;border-radius:12px;padding:18px;margin-top:16px;}
+.cta-label{font-size:10px;letter-spacing:3px;color:var(--lime);font-weight:700;margin-bottom:8px;}
+.cta-text{font-size:13px;color:#94A3B8;line-height:1.6;}
+.cta-text strong{color:var(--white);}
+</style>
+</head>
+<body>
+<nav class="doc-nav">
+  <button class="dnav-btn active" onclick="show('identity',this)">IDENTITY</button>
+  <button class="dnav-btn" onclick="show('screens',this)">SCREENS</button>
+  <button class="dnav-btn" onclick="show('userflow',this)">USER FLOW</button>
+  <button class="dnav-btn" onclick="show('arch',this)">ARCHITECTURE</button>
+  <button class="dnav-btn" onclick="show('roadmap',this)">ROADMAP</button>
+</nav>
+
+<!-- IDENTITY -->
+<div class="section active" id="s-identity">
+  <div class="logo-hero">
+    <div class="logo-main">GR<em>Y</em>ND</div>
+    <div class="logo-tagline">TRAIN SMARTER. RACE HARDER. LIVE STRONGER.</div>
+    <div class="logo-desc">The <strong>AI-powered fitness OS</strong> for Hyrox athletes, runners, hybrid athletes, and anyone who wants a plan that actually fits their life — with macro tracking, wearable sync, and a coach that never sleeps.</div>
+  </div>
+
+  <div class="sec-label">DESIGN LANGUAGE</div>
+  <div class="sec-title">VISUAL IDENTITY</div>
+  <div class="sec-sub">Raw, industrial, high-performance. The aesthetic of a training facility at 5am — dark, focused, purposeful. Lime green as the signal of effort and progress.</div>
+
+  <div class="color-grid">
+    <div class="swatch"><div class="sw-block" style="background:#C8F135"></div><div class="sw-info"><div class="sw-name">GRYND LIME</div><div class="sw-hex">#C8F135 · Primary</div></div></div>
+    <div class="swatch"><div class="sw-block" style="background:#080A0F"></div><div class="sw-info"><div class="sw-name">PITCH BLACK</div><div class="sw-hex">#080A0F · Background</div></div></div>
+    <div class="swatch"><div class="sw-block" style="background:#0E1117"></div><div class="sw-info"><div class="sw-name">SURFACE</div><div class="sw-hex">#0E1117 · Cards</div></div></div>
+    <div class="swatch"><div class="sw-block" style="background:#FF3B5C"></div><div class="sw-info"><div class="sw-name">EFFORT RED</div><div class="sw-hex">#FF3B5C · HARD days</div></div></div>
+    <div class="swatch"><div class="sw-block" style="background:#FF7B35"></div><div class="sw-info"><div class="sw-name">TEMPO ORANGE</div><div class="sw-hex">#FF7B35 · MODERATE</div></div></div>
+    <div class="swatch"><div class="sw-block" style="background:#3B82F6"></div><div class="sw-info"><div class="sw-name">ZONE 2 BLUE</div><div class="sw-hex">#3B82F6 · EASY days</div></div></div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sec-label">TYPOGRAPHY</div>
+  <div class="type-sample"><div class="type-lbl">DISPLAY — BEBAS NEUE</div><div style="font-family:'Bebas Neue',sans-serif;font-size:48px;color:var(--white);letter-spacing:2px;line-height:1">WEEK 7 OF 12</div><div style="font-size:10px;color:var(--grey);margin-top:6px">All stats, headings, CTAs. Commanding. Unapologetic.</div></div>
+  <div class="type-sample"><div class="type-lbl">BODY — DM SANS</div><div style="font-size:14px;line-height:1.7;color:var(--white)">Clean, geometric, modern. Every label, description, coaching note, and UI element. Pairs perfectly with Bebas without competing.</div></div>
+  <div class="type-sample"><div class="type-lbl">METRICS</div><div style="font-family:'Bebas Neue',sans-serif;font-size:60px;color:var(--lime);letter-spacing:4px;line-height:1">52 <span style="font-size:20px;color:var(--grey)">VO2MAX</span></div></div>
+
+  <div class="divider"></div>
+  <div class="sec-label">BRAND PRINCIPLES</div>
+  <div class="principle-grid">
+    <div class="principle"><div class="p-title">RAW</div><div class="p-desc">No motivational fluff. No softening. Just data, plans, and progress in the most direct form possible.</div></div>
+    <div class="principle"><div class="p-title">PRECISE</div><div class="p-desc">Every session has a reason. Every metric tells a story. GRYND doesn't guess — it calculates.</div></div>
+    <div class="principle"><div class="p-title">EARNED</div><div class="p-desc">GRYND doesn't congratulate you for showing up. It coaches you to go further than you thought possible.</div></div>
+    <div class="principle"><div class="p-title">PERSONAL</div><div class="p-desc">Your body, your schedule, your race. Not a template — an AI that builds specifically around your constraints.</div></div>
+  </div>
+</div>
+
+<!-- SCREENS -->
+<div class="section" id="s-screens">
+  <div class="sec-label">UI DESIGN</div>
+  <div class="sec-title">APP SCREENS</div>
+  <div class="sec-sub">Six core screens. Mobile-first PWA. Every screen designed to be used at 5am with one hand, gym gloves optional.</div>
+
+  <div class="screens-grid">
+    <!-- ONBOARDING -->
+    <div class="screen-card">
+      <div class="screen-preview">
+        <div class="phone">
+          <div class="p-ob">
+            <div class="p-step">STEP 2 OF 5</div>
+            <div class="p-title2">WHAT ARE YOU<br>TRAINING FOR?</div>
+            <div class="p-sub2">Select all that apply — your plan adapts to every goal</div>
+            <div class="p-opts">
+              <div class="p-opt sel">🏆 Hyrox Competition</div>
+              <div class="p-opt sel">🏃 10K Race</div>
+              <div class="p-opt">💪 Build Muscle</div>
+              <div class="p-opt">⚡ Improve VO2max</div>
+              <div class="p-opt">📊 Track Macros</div>
+            </div>
+            <button class="p-btn" style="margin-top:10px">NEXT →</button>
+          </div>
+        </div>
+      </div>
+      <div class="screen-meta"><div class="screen-name">Onboarding</div><div class="screen-desc">5 steps → AI generates your plan</div></div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="screen-card">
+      <div class="screen-preview">
+        <div class="phone">
+          <div class="p-dash">
+            <div class="pd-hdr">
+              <div class="pd-greet">GOOD MORNING</div>
+              <div class="pd-name">ARJUN</div>
+              <div class="pd-streak"><span style="font-size:11px">🔥</span><span class="pd-sn">12</span><span class="pd-sl">DAY STREAK</span><span style="margin-left:6px;font-size:7px;color:var(--grey)">WK7 · BASE</span></div>
+            </div>
+            <div class="pd-rings">
+              <div class="pd-ring"><div class="pr-val" style="color:var(--lime)">52</div><div class="pr-lbl">VO2</div></div>
+              <div class="pd-ring"><div class="pr-val" style="color:var(--red)">47</div><div class="pr-lbl">HR</div></div>
+              <div class="pd-ring"><div class="pr-val" style="color:var(--orange)">18%</div><div class="pr-lbl">BF</div></div>
+              <div class="pd-ring"><div class="pr-val" style="color:var(--blue)">49d</div><div class="pr-lbl">TCS</div></div>
+            </div>
+            <div class="pd-session">
+              <div class="ps-lbl">TODAY'S SESSION</div>
+              <div class="ps-card">
+                <div class="ps-type">TUESDAY · HARD</div>
+                <div class="ps-name">Strength A + VO2 Intervals</div>
+                <div class="ps-meta">90 min · GYM · 8:15am</div>
+              </div>
+            </div>
+            <button class="pd-btn">START SESSION →</button>
+          </div>
+        </div>
+      </div>
+      <div class="screen-meta"><div class="screen-name">Dashboard</div><div class="screen-desc">Daily overview, stats, streak, countdown</div></div>
+    </div>
+
+    <!-- PROGRAM -->
+    <div class="screen-card">
+      <div class="screen-preview">
+        <div class="phone">
+          <div class="p-prog">
+            <div class="pp-hdr">
+              <div class="pp-title">WEEK 7 PROGRAM</div>
+              <div class="pp-phase">BASE PHASE</div>
+            </div>
+            <div class="pp-days">
+              <div class="pp-day" style="background:var(--lime);color:var(--black);font-weight:700">M✓</div>
+              <div class="pp-day act">T</div>
+              <div class="pp-day">W</div><div class="pp-day">T</div><div class="pp-day">F</div><div class="pp-day">S</div><div class="pp-day">S</div>
+            </div>
+            <div class="pp-blocks">
+              <div style="font-size:7px;color:var(--grey);margin-bottom:3px;letter-spacing:2px">TUESDAY — STRENGTH A</div>
+              ${[{n:"WARM-UP",c:"#64748B",d:true},{n:"LEGS",c:"#F59E0B",d:true},{n:"CHEST",c:"#EF4444",d:false},{n:"BACK",c:"#00C896",d:false},{n:"ARMS",c:"#8B5CF6",d:false},{n:"ROTATOR CUFF",c:"#FF6B35",d:false}].map(b=>`<div class="pp-block"><div class="pb-dot" style="background:${b.c}"></div><div class="pb-n">${b.n}</div><div class="pb-d">${b.d?'✓':'+'}</div></div>`).join('')}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-meta"><div class="screen-name">Program</div><div class="screen-desc">Day view, block tick-off, edit exercises</div></div>
+    </div>
+
+    <!-- NUTRITION -->
+    <div class="screen-card">
+      <div class="screen-preview">
+        <div class="phone">
+          <div class="p-nut">
+            <div class="pn-title">NUTRITION</div>
+            <div class="pn-ring">
+              <svg width="80" height="80" viewBox="0 0 80 80">
+                <circle cx="40" cy="40" r="32" fill="none" stroke="#1E2535" stroke-width="7"/>
+                <circle cx="40" cy="40" r="32" fill="none" stroke="#C8F135" stroke-width="7" stroke-dasharray="201" stroke-dashoffset="50" stroke-linecap="round" style="transform:rotate(-90deg);transform-origin:50% 50%"/>
+                <text x="40" y="37" text-anchor="middle" fill="#F0F2F8" font-family="Bebas Neue" font-size="16">1840</text>
+                <text x="40" y="48" text-anchor="middle" fill="#4A5270" font-size="7">/ 2200 kcal</text>
+              </svg>
+            </div>
+            <div class="pn-macros">
+              ${[{l:"PROTEIN",v:142,t:176,c:"#FF7B35"},{l:"CARBS",v:248,t:320,c:"#C8F135"},{l:"FAT",v:51,t:64,c:"#3B82F6"},{l:"CREATINE",v:5,t:5,c:"#A855F7"}].map(m=>`<div class="pn-m"><div class="pn-ml">${m.l}</div><div class="pn-mv" style="color:${m.c}">${m.v}<span style="font-size:8px;color:var(--grey)">g</span></div><div class="pn-ms">of ${m.t}g</div><div class="pn-bar"><div class="pn-fill" style="width:${Math.round(m.v/m.t*100)}%;background:${m.c}"></div></div></div>`).join('')}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-meta"><div class="screen-name">Nutrition</div><div class="screen-desc">Macro tracking, food log, calorie cycling</div></div>
+    </div>
+
+    <!-- WEARABLES -->
+    <div class="screen-card">
+      <div class="screen-preview">
+        <div class="phone">
+          <div class="p-wear">
+            <div class="pw-title">WEARABLES</div>
+            <div class="pw-items">
+              ${[{i:"⌚",n:"Coros Pace 3",s:"VO2: 52 · HR: 47 · Sleep: 7.2h",b:"LIVE",bc:"conn"},{i:"💪",n:"Whoop 4.0",s:"Recovery: 78% · HRV: 62ms",b:"LIVE",bc:"conn"},{i:"🍎",n:"Apple Health",s:"Steps: 8,420 · Active: 45m",b:"SYNCING",bc:"sync"},{i:"⌚",n:"Garmin Connect",s:"Tap to connect",b:"CONNECT",bc:"disc"}].map(w=>`<div class="pw-item"><div class="pw-icon">${w.i}</div><div class="pw-info"><div class="pw-name">${w.n}</div><div class="pw-stat">${w.s}</div></div><div class="pw-badge ${w.bc}">${w.b}</div></div>`).join('')}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-meta"><div class="screen-name">Wearables</div><div class="screen-desc">Whoop, Coros, Apple Health, Garmin</div></div>
+    </div>
+
+    <!-- AI COACH -->
+    <div class="screen-card">
+      <div class="screen-preview">
+        <div class="phone">
+          <div class="p-coach">
+            <div class="pc-hdr"><div class="pc-name">GRYND COACH</div><div class="pc-stat">● ONLINE · POWERED BY CLAUDE</div></div>
+            <div class="pc-msgs">
+              <div class="pc-msg pc-ai"><div class="pc-bub">Your Whoop recovery is 78%. VO2 intervals are on for today — you're good to push. Eat first.</div></div>
+              <div class="pc-msg pc-user"><div class="pc-bub">What pace for Saturday's Hyrox sim?</div></div>
+              <div class="pc-msg pc-ai"><div class="pc-bub">7 rounds under 72 min. SkiErg at 2:10/500m. Wall balls in sets of 10, unbroken.</div></div>
+            </div>
+            <div class="pc-inp"><input class="pc-input" placeholder="Ask your coach..."><button class="pc-send">→</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-meta"><div class="screen-name">AI Coach</div><div class="screen-desc">Claude-powered coaching, 24/7</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- USER FLOW -->
+<div class="section" id="s-userflow">
+  <div class="sec-label">UX DESIGN</div>
+  <div class="sec-title">USER FLOW</div>
+  <div class="sec-sub">Every path through the app — from first open to race day — mapped in full.</div>
+
+  <div class="flow-section">
+    <div class="flow-title" style="color:var(--lime)">NEW USER — FIRST OPEN TO FIRST SESSION</div>
+    <div class="flow">
+      ${["OPEN APP","SIGN UP","INTAKE","AI GENERATES","PREVIEW PLAN","CONNECT WEARABLE","DASHBOARD","START SESSION"].map((s,i,a)=>`<div class="flow-step"><div class="flow-box ${i===3||i===7?'hi':''}">${s}</div></div>${i<a.length-1?'<div class="flow-arr">›</div>':''}`).join('')}
+    </div>
+  </div>
+
+  <div class="flow-section">
+    <div class="flow-title" style="color:var(--orange)">DAILY TRAINING LOOP</div>
+    <div class="flow">
+      ${["OPEN APP","SEE TODAY","START SESSION","TICK EXERCISES","LOG WORKOUT","AUTO STATS","AI RECAP"].map((s,i,a)=>`<div class="flow-step"><div class="flow-box ${i===2?'hi':''}">${s}</div></div>${i<a.length-1?'<div class="flow-arr">›</div>':''}`).join('')}
+    </div>
+  </div>
+
+  <div class="sec-label" style="margin-bottom:12px">ONBOARDING INTAKE — 5 STEPS</div>
+  <div class="intake-steps">
+    ${[
+      {n:"1",t:"GOALS + RACE",d:"What are you training for? Race type, target date, performance target (sub-45 min 10K? sub-65 Hyrox?). Multiple goals supported."},
+      {n:"2",t:"BODY + HISTORY",d:"Age, weight, height, years training, current fitness level, any injuries or limitations. InBody data if available."},
+      {n:"3",t:"SCHEDULE",d:"Days available per week, max session length, gym access, equipment available, office hours and constraints."},
+      {n:"4",t:"SPORT + CURRENT PRs",d:"Hyrox / running / hybrid / general fitness. Current 5K time, bench, squat, VO2max if known. Wearable device."},
+      {n:"5",t:"NUTRITION PREFS",d:"Dietary preferences, macro goals, current calorie intake. Enables macro tracking and calorie cycling suggestions."},
+    ].map(s=>`<div class="intake-step"><div class="is-num">${s.n}</div><div><div class="is-title">${s.t}</div><div class="is-desc">${s.d}</div></div></div>`).join('')}
+  </div>
+</div>
+
+<!-- ARCHITECTURE -->
+<div class="section" id="s-arch">
+  <div class="sec-label">TECHNICAL DESIGN</div>
+  <div class="sec-title">ARCHITECTURE</div>
+  <div class="sec-sub">Free to launch. Designed for 100k users without a rewrite. Every technology choice has a free tier that covers you until real revenue.</div>
+
+  <div class="arch-layer"><div class="arch-label">FRONTEND</div><div class="arch-items"><div class="arch-item hi">React 18</div><div class="arch-item hi">Vite</div><div class="arch-item hi">PWA + Service Worker</div><div class="arch-item">TailwindCSS</div><div class="arch-item">Zustand</div><div class="arch-item">React Query</div><div class="arch-item">Recharts</div><div class="arch-item">Framer Motion</div></div></div>
+  <div class="arch-arrow">↕</div>
+  <div class="arch-layer"><div class="arch-label">BACKEND — SUPABASE (FREE TIER)</div><div class="arch-items"><div class="arch-item hi">PostgreSQL</div><div class="arch-item hi">Auth (email + Google)</div><div class="arch-item hi">Edge Functions</div><div class="arch-item">Row Level Security</div><div class="arch-item">Real-time</div><div class="arch-item">Storage</div></div></div>
+  <div class="arch-arrow">↕</div>
+  <div class="arch-layer"><div class="arch-label">AI — CLAUDE API (ANTHROPIC)</div><div class="arch-items"><div class="arch-item hi">Program Generation</div><div class="arch-item hi">AI Coach Chat</div><div class="arch-item">Daily Insights</div><div class="arch-item">claude-sonnet-4-6</div><div class="arch-item">Nutrition Advice</div></div></div>
+  <div class="arch-arrow">↕</div>
+  <div class="arch-layer"><div class="arch-label">INTEGRATIONS</div><div class="arch-items"><div class="arch-item hi">Whoop API</div><div class="arch-item hi">Garmin Connect</div><div class="arch-item hi">Apple HealthKit</div><div class="arch-item">Google Fit</div><div class="arch-item">Nutritionix API</div><div class="arch-item">USDA FoodData</div></div></div>
+  <div class="arch-arrow">↕</div>
+  <div class="arch-layer"><div class="arch-label">HOSTING</div><div class="arch-items"><div class="arch-item hi">Vercel (frontend, free)</div><div class="arch-item hi">Supabase Cloud (free)</div><div class="arch-item">grynd.app</div><div class="arch-item">Cloudflare CDN</div></div></div>
+
+  <div class="divider"></div>
+  <div class="sec-label" style="margin-bottom:10px">DATABASE SCHEMA</div>
+  <div class="schema-table">
+    ${[
+      {t:"users",f:"id, email, name, created_at, tier"},
+      {t:"profiles",f:"user_id, age, weight, height, vo2, resting_hr, bf_pct, muscle_kg"},
+      {t:"programs",f:"id, user_id, phase, week, generated_at, plan_json"},
+      {t:"sessions",f:"id, user_id, day, date, completed, duration_min, rpe"},
+      {t:"exercise_logs",f:"session_id, exercise_name, sets, reps, weight_kg, ticked"},
+      {t:"stat_history",f:"user_id, date, vo2, resting_hr, weight, bf_pct, muscle_kg"},
+      {t:"nutrition_logs",f:"user_id, date, food_name, calories, protein_g, carbs_g, fat_g"},
+      {t:"wearable_data",f:"user_id, source, date, hr_avg, hrv, sleep_hrs, recovery_score"},
+      {t:"races",f:"user_id, name, race_date, target_time, result_time"},
+    ].map(t=>`<div class="schema-row"><div class="sr-table">${t.t}</div><div class="sr-fields">${t.f}</div></div>`).join('')}
+  </div>
+</div>
+
+<!-- ROADMAP -->
+<div class="section" id="s-roadmap">
+  <div class="sec-label">BUILD PLAN</div>
+  <div class="sec-title">ROADMAP</div>
+  <div class="sec-sub">Four focused sprints. MVP live in 2 weeks. Full product in 10 weeks.</div>
+
+  <div class="rm-item" style="border-color:var(--lime)">
+    <div class="rm-phase" style="color:var(--lime)">SPRINT 1 · WEEKS 1–2</div>
+    <div class="rm-title">FOUNDATION</div>
+    <div class="rm-desc">Auth, onboarding intake, Claude API program generation, full program view with tick-off, PWA install. Users can sign up, get a personalised plan, and start training.</div>
+    <div class="rm-feats"><div class="rm-feat">Email auth</div><div class="rm-feat">5-step onboarding</div><div class="rm-feat">AI program gen</div><div class="rm-feat">Program view</div><div class="rm-feat">Exercise tick-off</div><div class="rm-feat">PWA + offline</div></div>
+    <div class="rm-time">⏱ DEPLOY TO grynd.app ON DAY 14</div>
+  </div>
+
+  <div class="rm-item" style="border-color:var(--orange)">
+    <div class="rm-phase" style="color:var(--orange)">SPRINT 2 · WEEKS 3–4</div>
+    <div class="rm-title">TRACKING</div>
+    <div class="rm-desc">Workout logging, stat history with charts, race calendar + countdown, macro tracking with Nutritionix food database. The app becomes a daily habit.</div>
+    <div class="rm-feats"><div class="rm-feat">Workout log + RPE</div><div class="rm-feat">Stat history</div><div class="rm-feat">Progress charts</div><div class="rm-feat">Race countdown</div><div class="rm-feat">Macro tracker</div><div class="rm-feat">Food database</div></div>
+    <div class="rm-time">⏱ WEEKS 3–4</div>
+  </div>
+
+  <div class="rm-item" style="border-color:var(--blue)">
+    <div class="rm-phase" style="color:var(--blue)">SPRINT 3 · WEEKS 5–7</div>
+    <div class="rm-title">INTELLIGENCE</div>
+    <div class="rm-desc">AI coach chat powered by Claude, Apple Health + Garmin wearable sync, Whoop recovery integration, daily AI insights based on real data from your devices.</div>
+    <div class="rm-feats"><div class="rm-feat">AI coach chat</div><div class="rm-feat">Apple Health</div><div class="rm-feat">Garmin Connect</div><div class="rm-feat">Whoop API</div><div class="rm-feat">Auto stat sync</div><div class="rm-feat">Daily insights</div></div>
+    <div class="rm-time">⏱ WEEKS 5–7</div>
+  </div>
+
+  <div class="rm-item" style="border-color:var(--purple)">
+    <div class="rm-phase" style="color:var(--purple)">SPRINT 4 · WEEKS 8–12</div>
+    <div class="rm-title">SOCIAL + LAUNCH</div>
+    <div class="rm-desc">Training partner pairing (Hyrox doubles matching), share workouts to Instagram, public race leaderboard, push notifications, Product Hunt + IG launch.</div>
+    <div class="rm-feats"><div class="rm-feat">Partner pairing</div><div class="rm-feat">Doubles coordination</div><div class="rm-feat">Share to IG</div><div class="rm-feat">Leaderboard</div><div class="rm-feat">Notifications</div><div class="rm-feat">Public launch</div></div>
+    <div class="rm-time">⏱ WEEKS 8–12 · PUBLIC LAUNCH</div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sec-label" style="margin-bottom:12px">WHAT I BUILD VS WHAT YOU SET UP</div>
+  <div class="handoff-grid">
+    ${[
+      {me:"Complete React PWA codebase",you:"Supabase project (free, 10 min)"},
+      {me:"All screens + components",you:"Vercel account + deploy (5 min)"},
+      {me:"Claude API integration",you:"Anthropic API key (2 min)"},
+      {me:"Supabase schema + all queries",you:"Nutritionix API key (free tier)"},
+      {me:"AI program generation",you:"Apply for Whoop developer access"},
+      {me:"PWA + service worker",you:"Register grynd.app (~₹800/yr)"},
+    ].map(r=>`<div class="handoff-row"><div class="handoff-me">✦ ${r.me}</div><div class="handoff-you">→ ${r.you}</div></div>`).join('')}
+  </div>
+
+  <div class="cta-box">
+    <div class="cta-label">READY TO BUILD SPRINT 1?</div>
+    <div class="cta-text">Say <strong>"build Sprint 1"</strong> and I'll generate the complete codebase — every file, every component, Supabase schema, Claude API integration, and step-by-step deployment instructions. GRYND goes live on grynd.app within a day.</div>
+  </div>
+</div>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.dnav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('s-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
